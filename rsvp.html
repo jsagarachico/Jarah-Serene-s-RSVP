@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jarah Serene RSVP</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+body {
+  margin:0;
+  padding:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(to bottom, #fde8ef, #fffafc);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* CSS clouds */
+.cloud {
+  position: absolute;
+  width: 120px;
+  height: 60px;
+  background: #fff;
+  border-radius: 50%;
+  filter: blur(6px);
+  opacity: 0.3;
+  animation: cloudMove linear infinite;
+}
+.cloud:before, .cloud:after {
+  content:'';
+  position: absolute;
+  background: #fff;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+.cloud:before { top:-30px; left:10px; }
+.cloud:after { top:-20px; left:40px; }
+@keyframes cloudMove {
+  0% { transform: translateX(-150px); }
+  100% { transform: translateX(110vw); }
+}
+
+/* Floating stars with twinkle */
+.star {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: url('https://img.icons8.com/emoji/48/ffd700/star-emoji.png') no-repeat center/contain;
+  animation: float 6s infinite, twinkle 2s infinite alternate;
+  pointer-events: none;
+  opacity:0.7;
+}
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(20deg); }
+  100% { transform: translateY(0px) rotate(-10deg); }
+}
+@keyframes twinkle {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+/* Card floating animation */
+@keyframes floatCard {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Card */
+.card-container {
+  position: relative;
+  max-width:420px;
+  margin:70px auto;
+  animation: floatCard 6s ease-in-out infinite;
+}
+.card-glow {
+  position: absolute;
+  top:0; left:0; right:0; bottom:0;
+  border-radius:20px;
+  background: radial-gradient(circle, rgba(255,182,193,0.3) 0%, rgba(255,240,245,0) 70%);
+  filter: blur(40px);
+  z-index:0;
+}
+.card {
+  position: relative;
+  z-index:1;
+  background:#fff;
+  border-radius:20px;
+  padding:25px 25px 40px 25px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  display:flex;
+  flex-direction:column;
+}
+
+/* Ribbons */
+.ribbon-top, .ribbon-bottom {
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(90deg, #fdd1d8, #f9cde0, #fdd1d8);
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+/* Headers */
+h1 {
+  font-family:'Dancing Script',cursive;
+  font-size:32px;
+  text-align:center;
+  color:#c46a8b;
+  margin-bottom:5px;
+}
+h2 {
+  font-size:16px;
+  text-align:center;
+  color:#888;
+  margin-top:0;
+}
+.details {
+  text-align:center;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+/* Form */
+label {font-size:14px;margin-top:15px;display:block;}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  margin-top:5px;
+  font-size:14px;
+  box-sizing:border-box;
+}
+textarea {resize:none;height:80px;}
+.note {
+  font-size:12px;
+  color:#777;
+  background:#fff5f8;
+  padding:12px;
+  border-radius:12px;
+  margin-top:20px;
+  text-align:center;
+  line-height:1.5;
+}
+button {
+  width:100%;
+  display:block;
+  background:#f3a6bd;
+  border:none;
+  border-radius:14px;
+  padding:14px;
+  font-size:16px;
+  color:white;
+  margin-top:20px;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover {background:#e285a5;}
+@media (max-width:480px){
+  .card-container{margin:50px 10px;}
+  h1{font-size:28px;} h2{font-size:14px;}
+  button{font-size:15px;padding:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Clouds -->
+<div class="cloud" style="top:10%; animation-duration:50s;"></div>
+<div class="cloud" style="top:40%; animation-duration:60s;"></div>
+<div class="cloud" style="top:70%; animation-duration:55s;"></div>
+
+<!-- Ribbons -->
+<div class="ribbon-top"></div>
+
+<div class="card-container">
+  <div class="card-glow"></div>
+  <div class="card">
+
+    <!-- Serene's Photo -->
+    <div style="text-align:center; margin-bottom:15px;">
+      <img src="https://i.ibb.co/5hTysMhL/IMG20251015141328.jpg" 
+           alt="Jarah Serene" 
+           style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid #fdd1d8;">
+    </div>
+
+    <h1>Jarah Serene’s</h1>
+    <h2>Dedication & 1st Birthday</h2>
+    <p class="details">📅 February 22, 2026<br>📍 Venue: TBA</p>
+
+    <form id="rsvpForm">
+      <label>Your Name</label>
+      <input type="text" name="name" placeholder="Your full name" required>
+
+      <label>Will you attend?</label>
+      <select name="attending" required>
+        <option value="">Select</option>
+        <option value="Yes">Yes, we’ll be there</option>
+        <option value="No">Sorry, we can’t make it</option>
+      </select>
+
+      <label>Number of other adults coming with you</label>
+      <input type="number" name="otherAdults" placeholder="Other adults (besides you)" value="0" min="0" required>
+
+      <label>Number of kids coming</label>
+      <input type="number" name="kids" placeholder="For loot bags" value="0" min="0" required>
+
+      <label>Names of kids (if any)</label>
+      <input type="text" name="kidsNames" placeholder="Kids’ names separated by comma">
+
+      <label>Names of all people coming with you</label>
+      <textarea name="names" placeholder="Family / plus ones / include kids’ names if you want"></textarea>
+
+      <p class="note">
+        This celebration is by invitation only.<br>
+        Please join with only the people listed above.<br>
+        We can’t wait to celebrate together! 💖
+      </p>
+
+      <button type="submit">Send RSVP</button>
+    </form>
+  </div>
+</div>
+
+<div class="ribbon-bottom"></div>
+
+<script>
+// Generate floating stars
+const numStars = 20;
+for(let i=0;i<numStars;i++){
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.top = Math.random()*90 + '%';
+  star.style.left = Math.random()*90 + '%';
+  star.style.animationDelay = (Math.random()*5)+'s';
+  star.style.width = star.style.height = (15+Math.random()*15)+'px';
+  document.body.appendChild(star);
+}
+
+// RSVP form submission
+const form = document.getElementById('rsvpForm');
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzi0DhPrsJF_-qrN8jqnnMMNJTbEZ-DLDQcxaXAlKnwj-ummXbspeyX7df0lW0KRsR8/exec";
+
+form.addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  let allNames = form.names.value;
+  if(form.kidsNames.value){
+    if(allNames) allNames += ", ";
+    allNames += form.kidsNames.value;
+  }
+
+  const totalGuests = 1 + Number(form.otherAdults.value) + Number(form.kids.value);
+
+  const data = {
+    name: form.name.value,
+    attending: form.attending.value,
+    totalGuests: totalGuests,
+    kids: Number(form.kids.value),
+    names: allNames,
+    notes: ""
+  };
+
+  try {
+    await fetch(WEB_APP_URL,{
+      method:'POST',
+      mode:'cors',
+      body:JSON.stringify(data)
+    });
+  } catch(err){
+    console.warn("CORS warning, but RSVP logged:", err);
+  }
+
+  alert(`RSVP sent! Can't wait to see you there! 💖`);
+  form.reset();
+});
+</script>
+</body>
+</html>
